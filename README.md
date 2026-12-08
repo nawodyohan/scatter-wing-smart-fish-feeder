@@ -1,0 +1,72 @@
+# Scatter-Wing Smart Fish Feeder
+
+An **ESP32 IoT fish feeder** that feeds fish on a timer, spreads the food across the tank with a
+**scatter fan** so small fish get food too (not only the biggest ones), and can be controlled from
+a phone through a built-in **web app**.
+
+> Robotics Technology and Applications project · Faculty of Technology, University of Jaffna
+
+![Web dashboard](images/web_dashboard.png)
+
+---
+
+## Features
+
+- **Automatic feeding** at a set interval (hours + minutes), with a live countdown
+- **Servo gate** opens for a set time (default 1 s) to drop the food
+- **Scatter fan** runs with the servo to spread the food over the water (on / off in the app)
+- **Feed Now** from the web app or a physical push button
+- **Web app** (dark mode, works on phones): countdown, Feed Now, interval, duration, fan on/off
+- **Feeding history** saved in flash memory (survives power cuts), shown as a weekly timeline
+- **Real time** from the internet (NTP); keeps feeding on its timer and button even without WiFi
+- **16×2 I2C LCD** shows status on the device
+- Water level switch and DS18B20 water temperature sensor
+- Settings saved in flash; open the app at `http://feeder.local`
+
+## How it works
+
+![Block diagram](images/block_diagram.png)
+
+## Hardware
+
+| Part | ESP32 pin | Notes |
+|---|---|---|
+| 16×2 LCD (I2C) | D26 SDA / D25 SCL | address 0x27 |
+| Servo (feed gate) | D13 | 180° open, 0° closed |
+| Scatter fan motor | D32 | through a transistor |
+| Status LED | D12 | 220 Ω resistor |
+| Water level switch | D14 | other leg to GND |
+| DS18B20 temperature | D27 | 4.7 kΩ pull-up to 3.3 V |
+| Feed Now button | D34 | 10 kΩ pull-up to 3.3 V (D34 has no internal pull-up) |
+
+## Build
+
+| Design | Prototype | Scatter fan |
+|---|---|---|
+| ![Mechanism design](images/feeder_mechanism_design.png) | ![Prototype](images/prototype_servo_gate.jpeg) | ![Scatter fan](images/scatter_fan.jpeg) |
+
+## Getting started
+
+1. Arduino IDE with the **ESP32** board package.
+2. Install libraries: `LiquidCrystal_I2C`, `ESP32Servo`, `OneWire`, `DallasTemperature`.
+3. Open `firmware/fish_feeder_web/fish_feeder_web.ino`, put your WiFi name and password in
+   `ssid` / `password`, and upload.
+4. Open `http://feeder.local` (or the IP shown on the LCD) on a phone on the same WiFi.
+5. Time zone is set for Sri Lanka (UTC+5:30); change `GMT_OFFSET_SEC` for other countries.
+
+## Files
+
+| File | What it is |
+|---|---|
+| `firmware/fish_feeder_web/fish_feeder_web.ino` | ESP32 code (device + web app) |
+| [`docs/Smart_Fish_Feeder_Presentation.pdf`](docs/Smart_Fish_Feeder_Presentation.pdf) | Project presentation |
+| `images/` | Photos, block diagram, web app |
+
+## Tech stack
+
+ESP32 · Arduino C++ · HTML / CSS / JavaScript (served by the ESP32) · NTP · mDNS
+
+## Author
+
+**Nawod Yohan** · Electronics & Automation
+[LinkedIn](https://www.linkedin.com/in/nawod-yohan-mihiranga) · [Instagram](https://www.instagram.com/nawod.yohan/)
