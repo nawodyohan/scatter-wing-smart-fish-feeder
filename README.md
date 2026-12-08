@@ -10,8 +10,7 @@ a phone through a built-in **web app**.
 
 ### ▶ Try the web app
 
-The ESP32 serves this web app itself. A **demo version** with a pretend feeder (no hardware needed) is in
-[`docs/demo/index.html`](docs/demo/index.html): download it and open it in a browser, then press **Feed Now** or change the settings.
+The ESP32 serves this web app itself. **[▶ Open the live demo](https://nawodyohan.github.io/scatter-wing-smart-fish-feeder/docs/demo/)**: the same page with a pretend feeder (no hardware needed). Press **Feed Now** or change the settings.
 
 | On a phone | On a computer |
 |---|---|
