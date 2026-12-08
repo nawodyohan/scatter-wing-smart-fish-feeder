@@ -8,6 +8,18 @@ a phone through a built-in **web app**.
 
 ![Web dashboard](images/web_dashboard.png)
 
+### ▶ Try the web app
+
+The ESP32 serves this web app itself. A **demo version** with a pretend feeder (no hardware needed) is in
+[`docs/demo/index.html`](docs/demo/index.html): download it and open it in a browser, then press **Feed Now** or change the settings.
+
+| On a phone | On a computer |
+|---|---|
+| <img src="images/web_app_demo_phone.jpg" width="260" alt="Web app on a phone"> | <img src="images/web_app_demo_desktop.jpg" width="480" alt="Web app on a computer"> |
+
+The page shows the countdown to the next feed, water temperature, water level, a **Feed Now** button,
+interval / duration / fan settings, and a weekly **feeding timeline** (red marks = past feeds; tap one to see the time and whether the timer, button or app fed).
+
 ---
 
 ## Features
@@ -59,6 +71,7 @@ a phone through a built-in **web app**.
 | File | What it is |
 |---|---|
 | `firmware/fish_feeder_web/fish_feeder_web.ino` | ESP32 code (device + web app) |
+| `docs/demo/index.html` | Web app demo (same page as the ESP32, with a pretend feeder) |
 | [`docs/Smart_Fish_Feeder_Presentation.pdf`](docs/Smart_Fish_Feeder_Presentation.pdf) | Project presentation |
 | `images/` | Photos, block diagram, web app |
 
