@@ -4,7 +4,14 @@ An **ESP32 IoT fish feeder** that feeds fish on a timer, spreads the food across
 **scatter fan** so small fish get food too (not only the biggest ones), and can be controlled from
 a phone through a built-in **web app**.
 
-> Robotics Technology and Applications project · Faculty of Technology, University of Jaffna
+> Robotic Technology and Applications (ETE436TC3) · Department of Engineering Technology,
+> Faculty of Technology, University of Jaffna · Team: T.M. Nawoda Yohan, H.M.T.D. Herath
+
+## The problem
+
+Normal automatic feeders drop all the food in one spot. Bigger, territorial fish take it and the
+smaller fish go hungry and stressed. This feeder **spreads the pellets over the water** with a
+spinning scatter wing, so every fish can eat calmly — and it keeps a reliable feeding schedule.
 
 ![Web dashboard](images/web_dashboard.png)
 
@@ -56,6 +63,37 @@ interval / duration / fan settings, and a weekly **feeding timeline** (red marks
 |---|---|---|
 | ![Mechanism design](images/feeder_mechanism_design.png) | ![Prototype](images/prototype_servo_gate.jpeg) | ![Scatter fan](images/scatter_fan.jpeg) |
 
+| Components | Wiring inside the feeder |
+|---|---|
+| ![Hardware components](images/hardware_components.png) | <img src="images/wiring_inside.jpeg" width="360" alt="Wiring inside"> |
+
+### Feeding sequence (non-blocking state machine)
+
+1. **Trigger:** interval timer, web app or push button
+2. **Start:** save the time stamp to flash, open the servo gate, start the scatter fan
+3. **Active:** timed with `millis()` (the web server keeps running); the LED blinks
+4. **Stop:** after the set duration the gate closes, the fan stops and the countdown restarts
+
+### Gate mechanism (slider-crank)
+
+The servo opens the food gate through an inline slider-crank. For a 2 cm stroke with a 6 cm
+connecting rod (L ≥ 3r so it does not bind):
+
+S = r + L − √(L² − r²) → 2 = r + 6 − √(36 − r²) → r² + 4r − 10 = 0 → **r ≈ 1.74 cm** crank radius.
+
+### Challenges solved
+
+| Challenge | Fix |
+|---|---|
+| DC fan back-EMF could reset the ESP32 | Fan driven by a transistor with a 1N4007 flyback diode |
+| Fast flash writes made the timer glitch | Take a fresh `millis()` only after the flash write finishes |
+| No internet time when WiFi is down | Offline feeds saved with boot time and corrected when NTP comes back |
+
+### Budget
+
+About **5,320 LKR** in parts (ESP32, I2C LCD, SG90 servo, DC motor + fan blade, transistor, diode,
+button, LED, wires, enclosure). Full list in the [report](docs/Smart_Fish_Feeder_Report.pdf).
+
 ## Getting started
 
 1. Arduino IDE with the **ESP32** board package.
@@ -71,6 +109,7 @@ interval / duration / fan settings, and a weekly **feeding timeline** (red marks
 |---|---|
 | `firmware/fish_feeder_web/fish_feeder_web.ino` | ESP32 code (device + web app) |
 | `docs/demo/index.html` | Web app demo (same page as the ESP32, with a pretend feeder) |
+| [`docs/Smart_Fish_Feeder_Report.pdf`](docs/Smart_Fish_Feeder_Report.pdf) | Project report: problem, design, wiring, calculations, budget |
 | [`docs/Smart_Fish_Feeder_Presentation.pdf`](docs/Smart_Fish_Feeder_Presentation.pdf) | Project presentation |
 | `images/` | Photos, block diagram, web app |
 
